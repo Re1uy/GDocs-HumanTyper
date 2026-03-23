@@ -973,6 +973,9 @@ async function typeText(frame, text, cfg) {
           // 15% use Ctrl+Z instead of Backspace
           if (Math.random() < 0.15) {
             await simCtrlZ(win, doc, totalDel);
+            for (var dz = 0; dz < totalDel; dz++) {
+              typed = typed.slice(0, -1);
+            }
           } else {
             for (var bd = 0; bd < totalDel; bd++) {
               typed = typed.slice(0, -1);
